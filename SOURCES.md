@@ -11,3 +11,7 @@
 | 左右爬行 | [ChanglinY / naiwa](https://github.com/ChanglinY/naiwa/tree/9d938d98607955aceb5947be0112746cfb875a9d/assets/crawl) | 选第 18、23、28、34、40、47、50、57 帧。向左逐帧镜像，保留步态顺序。 |
 
 本项目为个人整理的非官方桌宠。各项素材及角色的权利归相应权利人。部分社区素材未标明完整的转载及商用授权范围。对外分发或用于商业项目之前，请与相关权利人确认许可。
+
+## 网页题字
+
+「奶蛙」及「桌宠」印款取自 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng)（SIL OFL 1.1）。Naiwa 字标取自 [Yellowtail](https://github.com/google/fonts/tree/main/apache/yellowtail)（Apache 2.0）。网页使用调整后排版的字形轮廓，详见[字形来源与许可](site/type-credits.txt)。

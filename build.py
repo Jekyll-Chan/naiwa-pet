@@ -7,7 +7,10 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
 SITE = ROOT / "site"
-PUBLIC = ("index.html", "style.css", "app.js", "meadow.svg", "icon.svg", "share.png", "_headers")
+PUBLIC = (
+    "index.html", "style.css", "app.js", "_headers", "share.png",
+    "icon.svg", "ink.svg", "paper.svg", "circle.svg", "type-credits.txt",
+)
 PET = ("naiwa/pet.json", "naiwa/spritesheet.png")
 
 
