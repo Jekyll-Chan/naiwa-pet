@@ -288,14 +288,24 @@ function syncGuide() {
     guide.close();
   }
 }
-$('close').addEventListener('click', () => guide.close());
+// Clear the fragment before the asynchronous close event. The same
+// deep link must work even when reopened immediately after Escape.
+function closeGuide() {
+  if (location.hash === '#install') history.replaceState(null, '', location.pathname + location.search);
+  guide.close();
+}
+$('close').addEventListener('click', closeGuide);
+guide.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeGuide();
+});
 guide.addEventListener('click', e => {
   if (e.target !== guide) return;
   const r = guide.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) guide.close();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeGuide();
 });
 guide.addEventListener('close', () => {
-  if (location.hash === '#install') history.replaceState(null, '', location.pathname + location.search);
+  if (guide.open) return;
   clearCopy();
   play();
 });
