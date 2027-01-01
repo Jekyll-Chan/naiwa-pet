@@ -17,8 +17,6 @@ const actions = [
   { name:'太极推掌', row:7, still:0, ms:[120,120,120,120,120,220] },
   { name:'抱膀歪头', row:6, still:1, ms:[150,150,150,150,150,260] },
   { name:'贴地爬行', row:1, still:0, ms:[120,120,120,120,120,120,120,220] },
-  { name:'挥手招呼', row:3, still:2, ms:[140,140,140,280] },
-  { name:'托腮思考', row:8, still:3, ms:[150,150,150,150,150,280] },
   { name:'低头失落', row:5, still:3, ms:[140,140,140,140,140,140,140,240] },
   { name:'目光跟随', row:9, still:7, ms:Array(16).fill(195) },
 ];
@@ -70,8 +68,8 @@ function play() {
   render();
   if (paused || guide.open || document.hidden || gaze !== null) return;
   const {ms, row} = actions[active];
-  // Give the glance and wave a short rest between repetitions.
-  const rest = frame === 0 ? (row === 0 ? 1100 : row === 3 ? 520 : 0) : 0;
+  // Pause briefly between glances.
+  const rest = frame === 0 && row === 0 ? 1100 : 0;
   timer = setTimeout(() => {
     frame = (frame + 1) % ms.length;
     if (frame === 0 && row === 1 && !pointer?.moving) left = !left;
@@ -132,9 +130,6 @@ function endPreview() {
 }
 
 strip.addEventListener('pointerleave', endPreview);
-const brand = document.querySelector('.brand');
-brand.addEventListener('pointerenter', e => previewOnHover(e, actions.findIndex(a => a.row === 3)));
-brand.addEventListener('pointerleave', endPreview);
 
 function select(index, pause = false, temporary = false) {
   clearTimeout(previewTimer);

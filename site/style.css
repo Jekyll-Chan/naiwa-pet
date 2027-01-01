@@ -34,14 +34,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible {outline:2px solid va
 .wrap {width:var(--width);margin-inline:auto}
 svg {flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sr-only,.symbols {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
-.primary,header,nav,nav a,.brand,.controls,.hint,.systems,footer,footer a,#copy-path {display:flex;align-items:center}
+.primary,header,nav,nav a,.brand,.controls,.hint,.systems,#copy-path {display:flex;align-items:center}
 header {height:clamp(78px,10svh,108px);justify-content:space-between}
 .brand {transform:rotate(-4deg)}
 .brand svg,.character,.seal {fill:currentColor;stroke:none}
 .brand svg {width:114px;height:41px}
 nav {gap:clamp(24px,2.7vw,46px);font-size:15px;font-weight:550}
 nav a {min-height:44px;gap:8px}
-nav a:hover,footer a:hover,.instructions a:hover,.systems button:hover,summary:hover,.controls button:hover {color:var(--red)}
+nav a:hover,.instructions a:hover,.systems button:hover,summary:hover,.controls button:hover {color:var(--red)}
 .github svg {width:20px;height:20px}
 .primary {background:var(--ink);color:var(--paper);padding:0 22px;border-radius:5px;font-weight:600;letter-spacing:.04em}
 .primary:hover {background:var(--red);color:white}
@@ -96,9 +96,9 @@ h1 {position:absolute;inset:0;pointer-events:none}
 }
 .touch-hint + .playback .hint {opacity:1}
 .touch-hint + .playback .hint .tap {display:none}
-.gallery {max-width:1090px}
+.gallery {max-width:868px}
 #strip {
-  --n:9;
+  --n:7;
   --cell:calc(100% / var(--n));
   display:flex;overflow-x:auto;scroll-snap-type:x proximity;
   scrollbar-width:none;
@@ -151,8 +151,6 @@ details {padding:17px 0 0 38px;color:var(--quiet);font-size:14px}
 summary {cursor:pointer;width:fit-content}
 details p {margin-top:10px}
 details a {text-decoration:underline}
-footer {justify-content:space-between;gap:10px;padding:21px 0 25px;font-size:12px;color:var(--quiet)}
-footer a {gap:4px;white-space:nowrap}
 @media (max-width:1060px) {
   :root {--width:90%}
 }
@@ -164,7 +162,6 @@ footer a {gap:4px;white-space:nowrap}
 }
 @media (max-width:940px) {
   :root {--pet:30vw}
-  #strip {--n:7}
 }
 @media (max-width:760px) {
   .brand svg {width:89px;height:32px}
@@ -206,7 +203,6 @@ footer a {gap:4px;white-space:nowrap}
   #copy-result {display:block;margin:0}
   .systems {gap:16px;font-size:14px}
   #close {top:19px;right:13px}
-  footer {font-size:11px}
 }
 @media (max-width:540px) and (min-height:610px) {
   :root {--pet:min(47vw,33svh)}
