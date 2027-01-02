@@ -12,6 +12,10 @@
 
 本项目为个人整理的非官方桌宠。各项素材及角色的权利归相应权利人。部分社区素材未标明完整的转载及商用授权范围。对外分发或用于商业项目之前，请与相关权利人确认许可。
 
+## 网页姿态
+
+「低头失落」参考 [naiwa.meme 的《垂头丧气的奶蛙》](https://naiwa.meme/sticker/s249/)。网页使用 [NaiwaHub 收录的同姿势静图](https://github.com/fisher-byte/NaiwaHub/blob/7675cf29d561f7eeaad9cb8d3736249049d7ee3b/originals/nai-wa/dot-naiwa-0585.png)（1080 × 1013），去掉白底和地面阴影，等比显示。两版手指细节略有差别。桌宠下载包仍使用原图集。
+
 ## 网页题字
 
 「奶蛙」及「桌宠」印款取自 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng)（SIL OFL 1.1）。Naiwa 字标取自 [Yellowtail](https://github.com/google/fonts/tree/main/apache/yellowtail)（Apache 2.0）。网页使用调整后排版的字形轮廓，详见[字形来源与许可](site/type-credits.txt)。

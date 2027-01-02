@@ -9,16 +9,14 @@ const guide = $('install');
 const toggle = $('toggle');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Rows and durations match the desktop v2 atlas. The laugh occupies the
-// "jumping" slot, but the frames themselves always stay on the ground.
+// Animated poses use the v2 atlas. The downcast pose is a separate still.
 const actions = [
   { name:'惊鸿一瞥', row:0, still:0, ms:[280,110,110,140,140,320] },
   { name:'捧腹大笑', row:4, still:3, ms:[140,140,140,140,280] },
   { name:'太极推掌', row:7, still:0, ms:[120,120,120,120,120,220] },
   { name:'抱膀歪头', row:6, still:1, ms:[150,150,150,150,150,260] },
   { name:'贴地爬行', row:1, still:0, ms:[120,120,120,120,120,120,120,220] },
-  { name:'低头失落', row:5, still:3, ms:[140,140,140,140,140,140,140,240] },
-  { name:'目光跟随', row:9, still:7, ms:Array(16).fill(195) },
+  { name:'低头失落', row:null, still:0, ms:[] },
 ];
 
 let active = 0;
@@ -27,8 +25,6 @@ let frame = 0;
 let timer;
 let pointer = null;
 let left = false;
-let gaze = null;
-let gazeTimer;
 let preview = null;
 let previewTimer;
 let hintTimer;
@@ -36,10 +32,12 @@ const crawl = actions.findIndex(a => a.row === 1);
 const laugh = actions.findIndex(a => a.row === 4);
 
 function draw(el, row, i) {
-  // Use a fixed aspect ratio and show one unmodified 192×208 cell at a time.
-  const column = i % 8;
-  const line = row + Math.floor(i / 8);
-  el.style.backgroundPosition = (column / 7 * 100) + '% ' + (line * 10) + '%';
+  el.classList.toggle('downcast', row === null);
+  if (row === null) {
+    el.style.removeProperty('background-position');
+    return;
+  }
+  el.style.backgroundPosition = (i / 7 * 100) + '% ' + (row * 10) + '%';
 }
 
 const cards = actions.map(({name, row, still}, index) => {
@@ -58,16 +56,15 @@ const cards = actions.map(({name, row, still}, index) => {
 });
 
 function render() {
-  let row = actions[active].row;
-  if (gaze !== null) draw(sprite, 9, gaze);
-  else draw(sprite, row === 1 && left ? 2 : row, frame);
+  const {row} = actions[active];
+  draw(sprite, row === 1 && left ? 2 : row, frame);
 }
 
 function play() {
   clearTimeout(timer);
   render();
-  if (paused || guide.open || document.hidden || gaze !== null) return;
   const {ms, row} = actions[active];
+  if (!ms.length || paused || guide.open || document.hidden) return;
   // Pause briefly between glances.
   const rest = frame === 0 && row === 0 ? 1100 : 0;
   timer = setTimeout(() => {
@@ -79,11 +76,15 @@ function play() {
 
 function setPaused(value) {
   paused = value;
-  if (paused) clearTimeout(gazeTimer);
-  else gaze = null;
+  toggle.disabled = !actions[active].ms.length;
   toggle.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
-  toggle.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
-  toggle.title = toggle.getAttribute('aria-label');
+  if (toggle.disabled) {
+    toggle.removeAttribute('aria-label');
+    toggle.removeAttribute('title');
+  } else {
+    toggle.title = paused ? '播放动画' : '暂停动画';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
   play();
 }
 
@@ -137,8 +138,6 @@ function select(index, pause = false, temporary = false) {
   clearTimeout(hintTimer);
   stage.classList.remove('touch-hint');
   active = index;
-  clearTimeout(gazeTimer);
-  gaze = null;
   const action = actions[index];
   frame = pause ? action.still : 0;
   left = false;
@@ -194,6 +193,10 @@ pet.addEventListener('pointermove', e => {
   pet.style.left = 'calc(50% + ' + Math.max(-limit, Math.min(limit, dx)) + 'px)';
   render();
 });
+// A fast drag can otherwise trigger a browser fling that consumes the next tap.
+pet.addEventListener('touchmove', e => {
+  if (pointer?.moving && e.touches.length === 1 && e.cancelable) e.preventDefault();
+}, {passive:false});
 function endDrag(e) {
   if (e.pointerId !== pointer?.id) return;
   const saved = pointer;
@@ -210,28 +213,6 @@ function endDrag(e) {
 }
 for (const type of ['pointerup','pointercancel','lostpointercapture']) pet.addEventListener(type, endDrag);
 pet.addEventListener('click', e => { if (e.detail === 0) select(laugh); });
-
-function stopLooking() {
-  if (paused || gaze === null) return;
-  gaze = null;
-  play();
-}
-// Keep the space above the title available for the upward gaze.
-document.addEventListener('pointermove', e => {
-  if (guide.open || paused || pointer || preview || ![0,9].includes(actions[active].row)) return;
-  const b = pet.getBoundingClientRect();
-  if (e.clientY > b.bottom || e.target.closest('nav, header a')) return stopLooking();
-  const dx = e.clientX - b.left - b.width/2;
-  const dy = e.clientY - b.top - b.height * .16;
-  const direction = (Math.round(Math.atan2(dx,-dy) * 8 / Math.PI) + 16) % 16;
-  if (gaze !== direction) {
-    gaze = direction;
-    play();
-  }
-  clearTimeout(gazeTimer);
-  gazeTimer = setTimeout(stopLooking, 1300);
-});
-document.addEventListener('pointerleave',stopLooking);
 
 select(0,paused);
 if (location.hash === '#actions') addEventListener('load', () => showPreview());

@@ -80,12 +80,15 @@ h1 {position:absolute;inset:0;pointer-events:none}
   display:block;position:relative;width:100%;height:100%;pointer-events:none;
   background:url(spritesheet.png) 0 0/800% 1100% no-repeat;
 }
+.sprite.downcast {background:url(downcast.webp) center 88% / auto 84% no-repeat}
 .playback {position:relative;display:grid;place-items:center;margin-top:clamp(20px,3.5svh,46px)}
 .controls {gap:10px;transition:opacity .16s}
 .controls button {display:flex;align-items:center;justify-content:center;height:44px;min-width:44px}
 .controls svg {width:22px;height:22px;stroke-width:1.5}
 #toggle {min-width:112px;gap:9px;font-size:15px;letter-spacing:.08em}
 #toggle svg {width:14px;height:14px}
+#toggle:disabled {cursor:default;color:var(--ink)}
+#toggle:disabled svg {display:none}
 .hint {
   position:absolute;top:calc(100% + 2px);justify-content:center;color:var(--quiet);
   gap:12px;letter-spacing:.08em;font-size:12px;opacity:0;pointer-events:none;transition:opacity .16s;
@@ -96,9 +99,9 @@ h1 {position:absolute;inset:0;pointer-events:none}
 }
 .touch-hint + .playback .hint {opacity:1}
 .touch-hint + .playback .hint .tap {display:none}
-.gallery {max-width:868px}
+.gallery {max-width:744px}
 #strip {
-  --n:7;
+  --n:6;
   --cell:calc(100% / var(--n));
   display:flex;overflow-x:auto;scroll-snap-type:x proximity;
   scrollbar-width:none;

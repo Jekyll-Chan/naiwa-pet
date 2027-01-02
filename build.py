@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
 SITE = ROOT / "site"
 PUBLIC = (
-    "index.html", "style.css", "app.js", "_headers", "share.png",
+    "index.html", "style.css", "app.js", "_headers", "share.png", "downcast.webp",
     "icon.svg", "ink.svg", "paper.svg", "circle.svg", "type-credits.txt",
 )
 PET = ("naiwa/pet.json", "naiwa/spritesheet.png")
